@@ -1,0 +1,97 @@
+/**
+ * Gravity Forms Sender Add-On — admin chrome.
+ * Scoped to the add-on's own markup so it cannot leak into Gravity Forms screens.
+ */
+
+.gfsender-ok {
+	color: #106e31;
+}
+
+.gfsender-error {
+	color: #b32d2e;
+}
+
+.gfsender-warn {
+	color: #996800;
+}
+
+.gfsender-badge {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	text-transform: capitalize;
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.gfsender-badge.gfsender-success {
+	background: #d5f0dd;
+	color: #106e31;
+}
+
+.gfsender-badge.gfsender-partial {
+	background: #fcf0d4;
+	color: #996800;
+}
+
+.gfsender-badge.gfsender-error,
+.gfsender-badge.gfsender-failed {
+	background: #f7d4d6;
+	color: #b32d2e;
+}
+
+/* Feed edit screen: refresh / test controls under the feed form. */
+.gfsender-feed-tools {
+	margin: 16px 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.gfsender-feed-tools form {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+}
+
+.gfsender-type {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 8px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+.gfsender-test-table {
+	margin-top: 12px;
+}
+
+.gfsender-test-table code {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+/* Entry detail panel. */
+.gfsender-entry-row {
+	padding: 8px 0;
+	border-bottom: 1px solid #f0f0f1;
+	line-height: 1.7;
+}
+
+.gfsender-entry-row:last-of-type {
+	border-bottom: 0;
+}
+
+.gfsender-resend {
+	color: #2271b1;
+	text-decoration: underline;
+	padding: 0;
+}

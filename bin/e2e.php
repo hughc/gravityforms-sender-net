@@ -2,10 +2,9 @@
 /**
  * End-to-end test: a real Gravity Forms submission pushed through a Sender feed.
  *
- * Run against the container's wp-cli:
+ * Run through wp-cli from the WordPress docroot:
  *
- *   wp-remote pianotree.dev eval-file \
- *     /var/www/vhosts/pianotree.dev/html/wp-content/plugins/gravityforms-sender/bin/e2e.php
+ *   wp eval-file wp-content/plugins/gravityforms-sender/bin/e2e.php
  *
  * Arguments are positional — `wp eval-file` defines only $args and rejects unknown
  * --flags:

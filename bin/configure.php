@@ -6,13 +6,17 @@
  * only a way to seed it from the command line, for the first install and for the
  * smoke test. It never prints the token.
  *
- *   wp-remote pianotree.dev eval-file \
- *     /var/www/vhosts/pianotree.dev/html/wp-content/plugins/gravityforms-sender/bin/configure.php \
- *     env=/var/www/vhosts/pianotree.dev/html/wp-content/plugins/gravityforms-sender/.env
+ *   wp eval-file wp-content/plugins/gravityforms-sender/bin/configure.php print
  *
- *   env=<path>  Read SENDER_API_KEY from a KEY=VALUE file. Default: the .env next to
- *               this plugin.
+ *   env=<path>  Read SENDER_API_KEY from a KEY=VALUE file. Default: .env.sender in the
+ *               site workspace, the directory that holds the docroot — the parent of
+ *               ABSPATH, so one level above the WordPress install.
  *   print       Show the current masked configuration and exit.
+ *
+ * The key file is deliberately not beside the plugin: everything under the docroot is
+ * served over HTTP, which a .gitignore entry does nothing about. The add-on never reads
+ * this file at runtime — the token lives encrypted in the plugin settings — so it is only
+ * a bootstrap convenience and may be deleted once seeded (`print` above proves that).
  *
  * Arguments are positional — `wp eval-file` defines only $args and rejects unknown
  * --flags, so a literal `--env-file=` here is a wp-cli global: it loads the file for
@@ -96,10 +100,12 @@ if ( gfsender_configure_opt( 'print' ) ) {
 	return;
 }
 
-$env_file = gfsender_configure_opt( 'env', GFORMS_SENDER_PATH . '.env' );
+$env_file = gfsender_configure_opt( 'env', dirname( untrailingslashit( ABSPATH ) ) . '/.env.sender' );
 
 if ( ! is_readable( $env_file ) ) {
-	gfsender_configure_bail( 'Cannot read ' . $env_file );
+	gfsender_configure_bail(
+		'Cannot read ' . $env_file . ' — pass env=<path>, or paste the token on the Forms → Settings → Sender screen.'
+	);
 }
 
 $key = '';

@@ -27,6 +27,10 @@ under each form's **Settings → Sender** for feeds.
    account exposes.
 3. Open your form, **Settings → Sender → Add New**, map the fields, save.
 
+Installed from GitHub, the add-on updates itself through [Git Updater](https://git-updater.com/),
+which reads the `GitHub Plugin URI` / `Primary Branch` headers in `gravityforms-sender.php` and
+tracks `master`. Copied in as a plain folder, it simply stays where you put it.
+
 The token is write-only: it is stored encrypted in the `gravityformsaddon_sender_settings`
 option and the settings field renders a placeholder instead of the value. Leaving the field
 blank and saving keeps the stored token.
@@ -151,13 +155,18 @@ bin/configure.php  seed the token from a KEY=VALUE file, or print its masked sta
 ```
 
 Both test scripts create and then remove live data in the configured Sender account, and
-neither touches the site's real forms. Run them with `wp-remote` (they need the container's
-wp-cli); arguments are positional:
+neither touches the site's real forms. Run them through wp-cli from the WordPress docroot —
+the script path is relative to the current directory; arguments are positional:
 
 ```
-wp-remote pianotree.dev eval-file \
-  /var/www/vhosts/<site>/html/wp-content/plugins/gravityforms-sender/bin/e2e.php group=<id>
+wp eval-file wp-content/plugins/gravityforms-sender/bin/e2e.php group=<id>
 ```
+
+`bin/configure.php` looks for the key at `<site-workspace>/.env.sender`, one level above the
+WordPress docroot — a file inside `html/` is served over HTTP, and `.gitignore` does nothing
+about that. The add-on never reads the file at runtime (the token lives encrypted in the plugin
+settings), so it can be deleted as soon as it has been seeded; re-running the script without
+arguments re-seeds from it and confirms the value still round-trips through decryption.
 
 Measured API behaviour, including where the published documentation is wrong, is recorded in
 [`docs/API-NOTES.md`](docs/API-NOTES.md).

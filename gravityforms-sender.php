@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Gravity Forms Sender Add-On
- * Plugin URI:        https://github.com/pianotree/gravityforms-sender
+ * Plugin URI:        https://github.com/hughc/gravityforms-sender-net
  * Description:       Sends Gravity Forms submissions to a Sender (sender.net) group: API-token auth, one or more feeds per form, field mapping and a per-entry delivery audit.
  * Version:           1.0.0
  * Requires PHP:      7.4
@@ -10,6 +10,8 @@
  * License:           GPL-3.0-or-later
  * Text Domain:       gravityforms-sender
  * Domain Path:       /languages
+ * GitHub Plugin URI: https://github.com/hughc/gravityforms-sender-net
+ * Primary Branch:    master
  *
  * @package GravityFormsSender
  */
